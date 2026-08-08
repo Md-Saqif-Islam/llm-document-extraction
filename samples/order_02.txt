@@ -1,0 +1,11 @@
+PURCHASE ORDER PO-4417
+Nordvale Trading Co.
+
+Amount payable: 612.50 (AUD)
+Terms: net 30, settlement required on or before 02/09/2026
+
+Breakdown
+Steel brackets, 25 units ............ 437.50
+Freight and handling ................ 175.00
+
+Queries to accounts@nordvale.example
