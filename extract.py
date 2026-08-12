@@ -1,5 +1,6 @@
 import os
-import json, re
+import json
+import re
 from dotenv import load_dotenv
 from anthropic import Anthropic
 
@@ -84,6 +85,7 @@ def validate(data: dict) -> list:
 
     if due is not None and not re.match(r"^\d{4}-\d{2}-\d{2}$", due):
         errors.append("due_date must be formatted YYYY-MM-DD or be null")
+
         items = data.get("line_items", [])
         if items:
             total_items = round(sum(i["amount"] for i in items), 2)
@@ -93,6 +95,25 @@ def validate(data: dict) -> list:
                     f"but total_amount is {data['total_amount']}")
         return errors
     
+
+def extract(email_text: str, max_attempts: int = 3 ) -> dict:
+    """Extract an order, validating and retrying on failure (bounded)."""
+    base = f"Extract the order details from this supplier email.\n\n{email_text}"
+    feedback=""
+    data = {}
+    for attempt in range(1, max_attempts+1):
+        data = call_model(base + feedback)
+        errors = validate(data)
+        if not errors:
+            return {"ok": True, "attempts": attempt, "data": data}
+        feedback = (
+            "\n\nYour previous extraction had these problems. Fix them: \n" +
+            "\n".join(f"- {e}" for e in errors)
+            + f"\n\nPrevious answer: {json.dumps(data)}"
+        )
+    return {"ok": False, "attempts": max_attempts,
+            "errors" : validate(data), "data": data}
+
 
 
 if __name__ == "__main__":
