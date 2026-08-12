@@ -101,11 +101,14 @@ def extract(email_text: str, max_attempts: int = 3 ) -> dict:
     base = f"Extract the order details from this supplier email.\n\n{email_text}"
     feedback=""
     data = {}
+
     for attempt in range(1, max_attempts+1):
         data = call_model(base + feedback)
         errors = validate(data)
+
         if not errors:
             return {"ok": True, "attempts": attempt, "data": data}
+        
         feedback = (
             "\n\nYour previous extraction had these problems. Fix them: \n" +
             "\n".join(f"- {e}" for e in errors)
@@ -117,7 +120,11 @@ def extract(email_text: str, max_attempts: int = 3 ) -> dict:
 
 
 if __name__ == "__main__":
-    email = open("samples/order_01.txt").read()
+   ''' email = open("samples/order_01.txt").read()
     data = call_model(f"Extract the order from this email:\n\n{email}")
     print(json.dumps(data,indent=2))
-    print("problems:", validate(data))
+    print("problems:", validate(data)) '''
+   
+   from extract import extract
+   results = extract(open("samples/order_03_no_due_date.txt").read())
+   print(results["data"]["due_date"])
