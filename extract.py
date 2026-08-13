@@ -86,14 +86,15 @@ def validate(data: dict) -> list:
     if due is not None and not re.match(r"^\d{4}-\d{2}-\d{2}$", due):
         errors.append("due_date must be formatted YYYY-MM-DD or be null")
 
-        items = data.get("line_items", [])
-        if items:
-            total_items = round(sum(i["amount"] for i in items), 2)
-            if abs(total_items - round(data["total_amount"], 2)) > 0.01:
-                errors.append(
-                    f"line items sum to {total_items} "
-                    f"but total_amount is {data['total_amount']}")
-        return errors
+    items = data.get("line_items", [])
+    if items:
+        total_items = round(sum(i["amount"] for i in items), 2)
+        if abs(total_items - round(data["total_amount"], 2)) > 0.01:
+            errors.append(
+                f"line items sum to {total_items} "
+                f"but total_amount is {data['total_amount']}")
+            
+    return errors
     
 
 def extract(email_text: str, max_attempts: int = 3 ) -> dict:
