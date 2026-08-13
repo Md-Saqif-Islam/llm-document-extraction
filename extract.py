@@ -93,11 +93,7 @@ def extract(email_text: str, max_attempts: int = 3 ) -> dict:
 
 
 if __name__ == "__main__":
-   ''' email = open("samples/order_01.txt").read()
+    email = open("samples/order_01.txt").read()
     data = call_model(f"Extract the order from this email:\n\n{email}")
     print(json.dumps(data,indent=2))
-    print("problems:", validate(data)) '''
-   
-   from extract import extract
-   results = extract(open("samples/order_03_no_due_date.txt").read())
-   print(results["data"]["due_date"])
+    print("problems:", validate(data))
