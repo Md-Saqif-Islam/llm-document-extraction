@@ -1,4 +1,4 @@
-from extract import validate
+from validation import validate
 
 
 def test_good_record_passes():
